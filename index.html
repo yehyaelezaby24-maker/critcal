@@ -1,5 +1,30 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>كريتكال: مشاكل الحمل والولادة</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1e1e1e;color:#e4e4e4;font:18px/1.8 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;text-align:center}main{padding:24px}h1{font-size:28px;margin:0 0 8px}p{margin:0;color:#a8a8ad}</style></head>
-<body><main><h1>كريتكال: مشاكل الحمل والولادة</h1><p>المحاضرات بتتراجع دلوقتي، وأول واحدة هتظهر هنا قريب.</p></main>
-<script>/* بيفتح الموقع الكامل لوحده أول ما ينزل */setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)location.reload()}catch(e){}},60000)</script></body></html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>كريتكال: مشاكل الحمل والولادة</title>
+<meta name="claude:search" content="صفحة مذاكرة بالعربي لمشاكل الحمل والولادة: كل محاضرة مشروحة سلايد سلايد وصورتها تحت الشرح، والنوتس عند سلايداتها، وخريطة ذهنية، و180 سؤال منهم 60 صعب، وامتحانات بوقت ودرجة، وتجميع الغلطات، وتقرير أداء، وتايمر. Arabic study site for high-risk maternity nursing with explained slides, notes, mind maps, quizzes and a performance report.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181818"><meta name="format-detection" content="telephone=no"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="كريتكال">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=0ce8c48291">
+<script>(d=>{let k;try{k=JSON.parse(localStorage.getItem('exam28')||'{}').skin}catch(e){}d.dataset.skin=k||'dark'})(document.documentElement)</script></head><body>
+<header class="bar"><div class="w"><button class="logo" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11C15.500 7.500 9.500 7 4 8v22c5.500-1 11.500-.500 16 3 4.500-3.500 10.500-4 16-3V8c-5.500-1-11.500-.500-16 3Z" fill="var(--link)"/><path d="M20 11v22" stroke="var(--bar)" stroke-width="2.600"/><path d="M9 14.500c2.500-.200 4.800.200 7 1.200M9 20c2.500-.200 4.800.200 7 1.200M31 14.500c-2.500-.200-4.800.200-7 1.200M31 20c-2.500-.200-4.800.200-7 1.200" fill="none" stroke="var(--bar)" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+<label class="lp"><select id="lp" aria-label="روح لمحاضرة"></select><i data-ic="down"></i></label>
+<div class="xc xcB" role="timer" hidden></div>
+<button class="tmr" id="tmr" aria-label="تايمر المذاكرة"><i data-ic="clock"></i><span class="en" id="tmrT">00:00</span><span class="tmrL" id="tmrL">ذاكر</span></button>
+<div class="skw"><button id="skB" aria-haspopup="true" aria-expanded="false" aria-controls="skP" aria-label="لون الصفحة"><span class="sw"></span></button><div id="skP" role="radiogroup" aria-label="لون الصفحة" hidden></div></div>
+<nav class="tabs" id="tabs" aria-label="التنقل"><button data-go="home"><i data-ic="home"></i>الرئيسية</button><button data-go="lec"><i data-ic="book"></i>المحاضرة</button><button data-go="exams"><i data-ic="quiz"></i>الاختبارات</button><button data-go="review"><i data-ic="redo"></i>المراجعة</button><button data-go="report"><i data-ic="chart"></i>التقرير</button></nav></div></header><div class="xc xcS" role="timer" hidden></div>
+<main id="app"><p class="w sec">بتحمّل المحاضرات…</p></main>
+<div class="scr" id="scr" role="dialog" aria-modal="true" aria-label="شاشة المذاكرة" hidden></div>
+<script src="data.js?v=0ce8c48291"></script><script src="art.js?v=0ce8c48291"></script><script src="guide.js?v=0ce8c48291"></script><script src="app.js?v=0ce8c48291"></script>
+<script>
+/* يفتح آخر نسخة دايمًا: بيقارن رقم النسخة ويحدّث لوحده، إلا وانت جوه كويز */
+(() => { const V = '0ce8c48291', K = 'exam28-up'; let busy = 0;
+ const check = async () => { if (busy || document.hidden || document.body.classList.contains('quiz')) return; busy = 1;
+  try { const r = await (await fetch('version.json?t=' + Date.now(), {cache: 'no-store'})).json(); let tried = ''; try { tried = sessionStorage.getItem(K) } catch (e) {}
+   if (r.v && r.v !== V && r.v !== tried) { try { sessionStorage.setItem(K, r.v) } catch (e) {} location.reload() } } catch (e) {} busy = 0 };
+ addEventListener('load', () => { try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {}) } catch (e) {} check() });
+ document.addEventListener('visibilitychange', check); setInterval(check, 600000) })();
+</script>
+</body></html>
