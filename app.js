@@ -25,7 +25,7 @@ const QI = {}; Q.forEach(q => QI[q.id] = q);
 const AT = {}; Q.forEach(q => { if (q.k === 'e' && q.c[0]) (AT[q.c[0]] = AT[q.c[0]] || []).push(q) });
 const hits = id => (AT[id] || []).length, hash = c => `s-${c.L}-${c.ix}`;
 const EC = k => Q.filter(q => q.L === k && q.k === 'e').length, NQ = k => hasX ? EC(k) : Q.filter(q => q.L === k && q.t !== 'es').length, WN = hasX ? ' من الامتحانات القديمة' : '';
-const FO = k => (META.focus || []).includes(k) ? '<span class="foc">تركيز عالي</span>' : '', QS = k => (META.qsoon || []).includes(k), nQ = k => Q.filter(q => q.L === k && q.t !== 'es').length, KQ = KS.filter(nQ);
+const FO = k => ((META.focus || []).includes(k) ? '<span class="foc">تركيز عالي</span>' : '') + ((META.review || []).includes(k) ? ' <span class="ntb">لسه بيتراجع</span>' : ''), QS = k => (META.qsoon || []).includes(k), nQ = k => Q.filter(q => q.L === k && q.t !== 'es').length, KQ = KS.filter(nQ);
 const pdone = k => L[k].secs.filter(s => S.part[s.id]).length, allParts = KS.reduce((a, k) => a + L[k].secs.length, 0);
 const rec = (q, ok) => { if (q.t === 'es') return; const t = S.st[q.id] || (S.st[q.id] = [0, 0]); t[ok ? 0 : 1]++; const d = S.dl[day()] || (S.dl[day()] = {}), y = d[q.L] || (d[q.L] = [0, 0]); y[ok ? 0 : 1]++; if (!ok) S.wr[q.id] = 0; else if (q.id in S.wr && ++S.wr[q.id] >= 2) delete S.wr[q.id]; save() };
 
