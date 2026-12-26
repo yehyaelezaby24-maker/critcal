@@ -5,4 +5,8 @@ window.DATA={"META":{"key":"exam28","at":"2026-12-28T10:00:00+02:00","exam":"202
   Object.keys(D.LINK).filter(k => k.startsWith('preterm:')).forEach(k => delete D.LINK[k]);
   D.META.plan.forEach(p => p[1] = p[1].filter(k => k !== 'preterm'));
   D.META.qsoon = D.META.qsoon.filter(k => k !== 'preterm');
-  D.META.essay = ['cs', 'sepsis']; D.META.focus = [] })(window.DATA);
+  D.META.essay = ['cs', 'sepsis']; D.META.focus = ['prolapse'];
+  /* إلغاء العقم: المحاضرة وأسئلتها، والسقوط يدخل مكانها في خطة 26 */
+  delete D.L.infert; delete D.MAP.infert; delete D.CMP.infert; D.Q = D.Q.filter(q => q.L !== 'infert');
+  Object.keys(D.LINK).filter(k => k.startsWith('infert:')).forEach(k => delete D.LINK[k]);
+  D.META.plan.forEach(p => { if (p[1].includes('infert')) p[1] = [...new Set(p[1].map(k => k === 'infert' ? 'prolapse' : k))] }) })(window.DATA);

@@ -323,11 +323,11 @@ cs: [[1,'التعريف والتوقيت',['Delivery of a viable fetus through a
  [7,'إصابات الولادة',['Caput: present at birth, soft, pits, crosses sutures, gone in 1–2 days','Cephalhematoma: appears hours later, one bone, does not cross sutures, gone in weeks']]],
 sepsis: [[1,'التعريف',['Infection of the genital tract during or after labor']],
  [2,'الأسباب',['Organisms: anaerobes, group A hemolytic streptococci (severe), staphylococci, E. coli','Routes: exogenous · endogenous · autogenous','Risks: PROM, prolonged labor, repeated PV, instruments, retained parts, lacerations, anemia, diabetes']],
- [3,'انتشار العدوى',['Lacerations → endometritis → parametritis → salpingo-oophoritis','Pelvic thrombophlebitis → peritonitis → septicemia and septic shock']],
- [4,'الأعراض',['Fever, tachycardia, pain, headache, vomiting, offensive lochia, secondary PPH']],
- [5,'تفرّق إزاي',['Putrid endometritis: day 4, uterus subinvoluted, lochia excessive and offensive','Septic endometritis: day 1–3, uterus involuted, lochia scanty','Parametritis, salpingitis, thrombophlebitis: day 7–10']],
+ [3,'المضاعفات: انتشار العدوى',['Lacerations → endometritis → parametritis → salpingo-oophoritis','Pelvic thrombophlebitis · peritonitis (pelvic abscess or generalized) · septicemia and septic shock']],
+ [4,'الأعراض والعلامات العامة',['Fever, tachycardia, headache, malaise, vomiting','Suprapubic or pelvic pain · lower-limb pain in DVT','Offensive lochia · secondary PPH · diarrhea and tenesmus in pelvic abscess','Septicemia: rigors, tachycardia out of proportion to fever, warm flushed dry skin, jaundice, cyanosis']],
+ [5,'علامات كل نوع',['Infected laceration: red, hot, painful, swollen, greenish-yellow discharge','Putrid endometritis: day 4, uterus subinvoluted and tender, lochia excessive and offensive','Septic endometritis: day 1–3, uterus involuted, lochia scanty','Parametritis (day 7–10): tender mass lateral to uterus','Salpingo-oophoritis: bilateral tenderness, pain on moving the cervix','Thrombophlebitis: swollen, bluish, painful limb','Generalized peritonitis: abdominal pain, continuous vomiting, dehydration']],
  [6,'التشخيص',['History + general, abdominal and vaginal examination','Vaginal and cervical swab, urine culture, CBC, blood culture at fever peak, Doppler']],
- [7,'الوقاية والعلاج',['Prevention: treat anemia, diabetes, septic foci; asepsis; suture tears within 24 h; antibiotics for PROM; isolate cases','Isolation, nutrition · ampicillin + gentamicin + metronidazole, then by culture','Analgesics, antipyretics · Fowler’s position · drain abscess']],
+ [7,'العلاج والوقاية',['Isolation, nutritious diet, vitamins, observation','Ampicillin + gentamicin + metronidazole, then by culture and sensitivity','Analgesics, antipyretics · Fowler’s position · ergometrine for retained parts','Remove sutures of infected wound · drain abscess (posterior colpotomy) · treat complications','Prevention: treat anemia, diabetes, septic foci; asepsis; suture tears within 24 h; antibiotics for PROM']],
  [8,'التمريض',['Diagnosis: infection related to broken skin or traumatized tissue','Hand washing, perineal care, change pads, fundal massage','Monitor vitals, wound, intake ≥ 2000 ml/day, output','Sitz bath and perineal light 15 min, 2–4 times daily']]],
 pph: [[1,'التعريف',['Primary: excessive bleeding in third stage or within 24 h (> 600 cc or affects general condition)','Incidence: 5% of deliveries']],
  [2,'الأسباب',['Atony (80%): retained parts, over-distension (twins, hydramnios), previa, prolonged or precipitate labor, fibroid, grand multipara','Trauma: perineal, vaginal, cervical tears, ruptured uterus','Coagulation: hypofibrinogenemia, DIC']],
@@ -337,7 +337,9 @@ pph: [[1,'التعريف',['Primary: excessive bleeding in third stage or within
  [6,'الإصابات والتجلط',['Suture tears · rupture: repair or subtotal hysterectomy','Fresh blood, FFP, fibrinogen 4 g, cryoprecipitate']],
  [7,'Secondary PPH',['From 24 h to end of puerperium','Retained parts, infection, submucous fibroid, choriocarcinoma, local lesions, puerperal inversion','Antishock, then treat the cause']],
  [8,'التمريض',['Diagnoses: fluid volume deficit · risk for infection · anxiety','Feet higher, vitals every 5–10 min, intake/output, check bladder','Uterine massage, limit PV/PR, give iron and antibiotics, calm support']]]};
-V.night = () => `<section class="w sec"><h1>ليلة الامتحان</h1><p class="sub">ملخص محاضرتين المقالي. راجعه بعد الشرح، مش بداله.</p>${Object.keys(NIGHT).filter(k => L[k] && META.essay.includes(k)).map((k, i) => `<details class="nx-l"${i ? '' : ' open'}><summary>${esc(L[k].ar)}</summary>${NIGHT[k].map(([n, t, b]) => `<div class="nx-s"><h3>${t}</h3><ul dir="ltr">${b.map(x => `<li dir="auto">${esc(x)}</li>`).join('')}</ul><details class="nx-e" data-k="${k}" data-n="${n}"><summary>افتح الشرح</summary><div></div></details></div>`).join('')}</details>`).join('')}</section>`;
+const HOT = {cs: [6, 5, 4], sepsis: [4, 5, 7, 8, 3]}; // مقالي: الأعراض والعلاج والمضاعفات
+const rank = (k, n) => { const i = (HOT[k] || []).indexOf(n); return i < 0 ? 99 : i };
+V.night = () => `<section class="w sec"><h1>ليلة الامتحان</h1><p class="sub">ملخص محاضرتين المقالي. ركّز على الأعراض والعلاج والمضاعفات، وهي في الأول.</p>${Object.keys(NIGHT).filter(k => L[k] && META.essay.includes(k)).map((k, i) => `<details class="nx-l"${i ? '' : ' open'}><summary>${esc(L[k].ar)}</summary>${[...NIGHT[k]].sort((a, b) => rank(k, a[0]) - rank(k, b[0])).map(([n, t, b]) => `<div class="nx-s"><h3>${t} ${rank(k, n) < 99 ? '<span class="foc">ركّز</span>' : ''}</h3><ul dir="ltr">${b.map(x => `<li dir="auto">${esc(x)}</li>`).join('')}</ul><details class="nx-e" data-k="${k}" data-n="${n}"><summary>افتح الشرح</summary><div></div></details></div>`).join('')}</details>`).join('')}</section>`;
 
 const norm = s => s.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 const plain = h => { const d = new DOMParser().parseFromString(String(h || '').replace(/<(br|\/p|\/li)[^>]*>/g, ' '), 'text/html'); return d.body.textContent.replace(/\s+/g, ' ') };
@@ -357,6 +359,6 @@ skin(S.skin); if (!location.hash && S.run) history.replaceState(null, '', '#exam
 })();
 
 /* إشعار لمرة واحدة لكل جهاز */
-{ const K = 'exam28-note-essay'; let seen; try { seen = localStorage.getItem(K) } catch (e) {} if (!seen) { const n = document.createElement('div'); n.className = 'note'; n.setAttribute('role', 'alert');
-  n.innerHTML = '<b>🔔 تنبيه مهم</b><p>المقالي: القيصرية (CS) وحمى النفاس (Puerperal Sepsis).<br>ومحاضرة الولادة المبكرة (Preterm) اتلغت.</p><button>تمام، عرفت</button>';
+{ const K = 'exam28-note-2'; let seen; try { seen = localStorage.getItem(K) } catch (e) {} if (!seen) { const n = document.createElement('div'); n.className = 'note'; n.setAttribute('role', 'alert');
+  n.innerHTML = '<b>🔔 تنبيه مهم</b><p>المقالي: القيصرية (CS) وحمى النفاس. ركزوا على الأعراض والعلاج والمضاعفات.<br>اتلغى: Preterm و Infertility.<br>ركزوا على Genital Prolapse، عليها أسئلة كتير.</p><button>تمام، عرفت</button>';
   n.querySelector('button').onclick = () => { try { localStorage.setItem(K, '1') } catch (e) {} n.remove() }; document.body.append(n) } }
