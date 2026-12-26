@@ -159,7 +159,12 @@ body.quiz{padding-inline-start:0}body.quiz .bar,body.quiz .tabs{display:none}bod
 .note{position:fixed;z-index:99;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:#fff8e1;color:#1b1500;border:2px solid #ffc531;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #0006}
 .note p{margin:6px 0 10px}.note button{background:#1b1500;color:#fff;border:0;border-radius:8px;padding:8px 18px;font:inherit;cursor:pointer}
 .qk{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:18px}
-.nl{border:1px solid var(--rule);border-radius:14px;margin-top:14px;padding:0 14px}.nl summary{font-weight:700;font-size:19px;padding:14px 0;cursor:pointer}
-.ns{border-top:1px solid var(--rule);padding:14px 0}.ns ul{margin:8px 0 12px;padding-left:20px;line-height:1.7}
+.nx-l{border:1px solid var(--rule);border-radius:14px;margin-top:14px;padding:0 14px}.nx-l>summary{font-weight:700;font-size:19px;padding:14px 0;cursor:pointer}
+.nx-s{border-top:1px solid var(--rule);padding:14px 0}.nx-s>ul{margin:8px 0 12px;padding-left:20px;line-height:1.7}
 #sq{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;margin:14px 0;border-radius:12px;border:1.5px solid var(--rule);background:var(--fill);color:var(--ink)}
 .sr{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--rule);padding:12px 0;color:var(--ink);font:inherit}.sr small,.sr span{display:block;color:var(--dim);font-size:14px}.sr mark{background:#ffc531;color:#1b1500}
+
+.nx-e>summary{display:block;text-align:center;cursor:pointer;background:var(--fill);border-radius:8px;padding:9px;font-weight:600}
+.nx-e[open]>summary{color:var(--link)}
+.nx-e article{padding-top:16px;line-height:1.85;overflow-wrap:anywhere;overflow-x:auto}.nx-e h4{margin:0 0 8px;font-size:17px;color:var(--link)}.nx-e h4 small{color:var(--dim);font-weight:400}
+.nx-e ul,.nx-e ol{padding-inline-start:20px}.nx-e aside{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--fill);font-size:14.5px}

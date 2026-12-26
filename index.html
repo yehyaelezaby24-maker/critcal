@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#181818"><meta name="format-detection" content="telephone=no"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="كريتكال">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=essay26dec4">
+<link rel="stylesheet" href="style.css?v=essay26dec5">
 <script>(d=>{let k;try{k=JSON.parse(localStorage.getItem('exam28')||'{}').skin}catch(e){}d.dataset.skin=k||'dark'})(document.documentElement)</script></head><body>
 <header class="bar"><div class="w"><button class="logo" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11C15.500 7.500 9.500 7 4 8v22c5.500-1 11.500-.500 16 3 4.500-3.500 10.500-4 16-3V8c-5.500-1-11.500-.500-16 3Z" fill="var(--link)"/><path d="M20 11v22" stroke="var(--bar)" stroke-width="2.600"/><path d="M9 14.500c2.500-.200 4.800.200 7 1.200M9 20c2.500-.200 4.800.200 7 1.200M31 14.500c-2.500-.200-4.800.200-7 1.200M31 20c-2.500-.200-4.800.200-7 1.200" fill="none" stroke="var(--bar)" stroke-width="2.200" stroke-linecap="round"/></svg></button>
 <label class="lp"><select id="lp" aria-label="روح لمحاضرة"></select><i data-ic="down"></i></label>
@@ -17,10 +17,10 @@
 <nav class="tabs" id="tabs" aria-label="التنقل"><button data-go="home"><i data-ic="home"></i>الرئيسية</button><button data-go="lec"><i data-ic="book"></i>المحاضرة</button><button data-go="exams"><i data-ic="quiz"></i>الاختبارات</button><button data-go="review"><i data-ic="redo"></i>المراجعة</button><button data-go="report"><i data-ic="chart"></i>التقرير</button></nav></div></header><div class="xc xcS" role="timer" hidden></div>
 <main id="app"><p class="w sec">بتحمّل المحاضرات…</p></main>
 <div class="scr" id="scr" role="dialog" aria-modal="true" aria-label="شاشة المذاكرة" hidden></div>
-<script src="data.js?v=essay26dec4"></script><script src="art.js?v=essay26dec4"></script><script src="app.js?v=essay26dec4"></script>
+<script src="data.js?v=essay26dec5"></script><script src="art.js?v=essay26dec5"></script><script src="app.js?v=essay26dec5"></script>
 <script>
 /* يفتح آخر نسخة دايمًا: بيقارن رقم النسخة ويحدّث لوحده، إلا وانت جوه كويز */
-(() => { const V = 'essay26dec4', K = 'exam28-up'; let busy = 0;
+(() => { const V = 'essay26dec5', K = 'exam28-up'; let busy = 0;
  const check = async () => { if (busy || document.hidden || document.body.classList.contains('quiz')) return; busy = 1;
   try { const r = await (await fetch('version.json?t=' + Date.now(), {cache: 'no-store'})).json(); let tried = ''; try { tried = sessionStorage.getItem(K) } catch (e) {}
    if (r.v && r.v !== V && r.v !== tried) { try { sessionStorage.setItem(K, r.v) } catch (e) {} location.reload() } } catch (e) {} busy = 0 };
